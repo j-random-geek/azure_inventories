@@ -1,0 +1,17 @@
+---
+- name: Create inventory
+  ansible.controller.inventory:
+    name: "{{ __this_inventory.name }}"
+    organization: "{{ __this_inventory.organization }}"
+    instance_groups: "{{ __this_inventory.instance_groups }}"
+    state: "{{ __this_inventory.state | default('present') }}"
+
+- name: Build credentials and sources
+  ansible.builtin.include_tasks:
+    file: build_creds_sources.yml
+  loop: "{{ __this_inventory.subscriptions }}"
+  loop_control:
+    loop_var: __this_source
+
+
+...

@@ -1,0 +1,8 @@
+---
+# defaults file for build_creds
+
+build_creds_credentials: []
+build_creds_subscription: unused_but_required_by_credential_type
+
+
+...

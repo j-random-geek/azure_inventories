@@ -1,0 +1,48 @@
+argument_specs:
+  main:
+    short_description: Main entrypoint for the build_creds role
+    description:
+      - This role builds AAP credentials for Azure Resource Manager so we can use them
+        for Azure-based dynamic inventory sources with multiple subscription IDs.
+    author:
+      - Richard Stevenson <rstevens@redhat.com>
+    options:
+      build_creds_subscription:
+        required: false
+        default: "unused_but_required_by_credential_type"
+        type: str
+        description: "A string used to override the Subscription ID"
+
+      build_creds_credentials:
+        required: true
+        description: A list of dictionaries containing information on the credentials to be built
+        type: list
+        elements: dict
+        options:
+          name:
+            type: str
+            required: true
+            description: The name of the Credential to be created
+          organization:
+            type: str
+            required: true
+            description: The AAP Organization that will own this Credential
+          client:
+            type: str
+            required: true
+            description: The Azure Client ID for the relevant Service Principal
+          secret:
+            type: str
+            required: true
+            description: The Azure Client Secret for the relevant Service Principal
+          tenant:
+            type: str
+            required: true
+            description: The Azure Tenant ID for the relevant Service Principal
+          subscription:
+            type: str
+            required: false
+            default: unused_but_required_by_credential_type
+            description: The Azure Subscription ID
+
+...

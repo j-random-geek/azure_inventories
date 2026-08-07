@@ -1,0 +1,20 @@
+---
+# tasks file for build_creds
+
+- name: Create credential in AAP
+  ansible.controller.credential:
+    name: "{{ __this_credential.name }}"
+    credential_type: Microsoft Azure Resource Manager
+    organization: "{{ __this_credential.organization }}"
+    state: "{{ __this_credential.state | default('present') }}"
+    inputs:
+      client: "{{ __this_credential.client }}"
+      secret: "{{ __this_credential.secret }}"
+      tenant: "{{ __this_credential.tenant }}"
+      subscription: "{{ __this_credential.subscription | default(build_creds_subscription) }}"
+  loop: "{{ build_creds_credentials }}"
+  loop_control:
+    loop_var: __this_credential
+
+
+...

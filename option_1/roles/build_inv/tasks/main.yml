@@ -1,0 +1,12 @@
+---
+# tasks file for build_inv
+
+- name: Process each inventory and sources
+  ansible.builtin.include_tasks:
+    file: build_inventory.yml
+  loop: "{{ build_inv_inventories }}"
+  loop_control:
+    loop_var: __this_inventory
+
+
+...

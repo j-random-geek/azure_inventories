@@ -1,0 +1,63 @@
+---
+- name: Create inventory
+  ansible.controller.inventory:
+    name: "{{ __this_inventory.name }}"
+    organization: "{{ __this_inventory.organization }}"
+    state: "{{ __this_inventory.state | default('present') }}"
+
+- name: Create inventory sources
+  ansible.controller.inventory_source:
+    name: "{{ __this_source.name }}"
+    credential: "{{ __this_inventory.credential }}"
+    execution_environment: "Control Plane Execution Environment"
+    inventory: "{{ __this_inventory.name }}"
+    organization: "{{ __this_inventory.organization }}"
+    state: "{{ __this_source.state | default('present') }}"
+    overwrite: true
+    overwrite_vars: true
+    request_timeout: 30
+    timeout: 120
+    source: azure_rm
+    source_vars:
+      plugin: azure.azcollection.azure_rm
+      auth_source: auto
+      subscription_id: "{{ __this_source.id }}"
+      conditional_groups:
+        azure: true
+      exclude_host_filters:
+        - '"ManagedOS" not in tags.keys()'
+        - tags["ManagedOS"] != "True"
+        - location not in "{{ __this_inventory.regions }}"
+      fail_on_template_errors: false
+      hostvar_expressions:
+        computer_name: name
+        private_ip: private_ipv4_addresses[0] if private_ipv4_addresses else None
+        public_ip: public_ipv4_addresses[0] if public_ipv4_addresses else None
+        tags: tags if tags else None
+        type: resource_type
+      keyed_groups:
+        - key: location
+          prefix: ''
+          separator: ''
+        - key: tags.keys() | list if tags else []
+          prefix: ''
+          separator: ''
+        - key: security_group
+          prefix: ''
+          separator: ''
+        - key: resource_group
+          prefix: ''
+          separator: ''
+        - key: os_disk.operating_system_type
+          prefix: ''
+          separator: ''
+        - key: >-
+            dict(tags.keys() | map("regex_replace", "^(.*)$, "\1_") | list |
+            zip(tags.values{} | list)) if tags else []
+      plain_host_names: true
+  loop: "{{ __this_inventory.subscriptions }}"
+  loop_control:
+    loop_var: __this_source
+
+
+...

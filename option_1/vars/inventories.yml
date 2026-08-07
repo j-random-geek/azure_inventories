@@ -1,0 +1,55 @@
+---
+#
+# This is our master list of inventories. This should be updated whenever a new application (or
+# landing zone) is created. You should only need to add the new Subscription ID to the list for
+# the appropriate inventory.
+#
+# If the credential specified for each inventory is not detailed in the azure_credentials variable
+# (below), then it must already exist in AAP.
+
+azure_inventories:
+  - name: Europe Azure Inventory, single Credential
+    credential: Europe Azure Inventory Credential
+    organization: Default
+    regions:
+      - italynorth
+      - uksouth
+    subscriptions:
+      - id: subscription_id_europe_1
+        name: Application 1 Europe NonProd
+      - id: subscription_id_europe_2
+        name: Application 1 Europe Production
+      - id: subscription_id_europe_5
+        name: Application 2 Europe Production
+  - name: APAC Azure Inventory, single Credential
+    credential: APAC Azure Inventory Credential
+    organization: Default
+    regions:
+      - australiaeast
+      - australiasoutheast
+    subscriptions:
+      - id: subscription_id_apac_1
+        name: Application 4 APAC NonProd
+      - id: subscription_id_apac_3
+        name: Application 5 APAC NonProd
+
+
+#
+# Azure credentials. If left as an empty list, no credentials will be created.
+
+# azure_credentials: []
+
+azure_credentials:
+  - name: APAC Azure Inventory Credential
+    organization: Default
+    client: Client ID goes here. Remember to vault it.
+    secret: Client Secret goes here. Remember to vault it.
+    tenant: Tenant ID goes here. This is not considered secret but you can vault it if you want.
+  - name: Europe Azure Inventory Credential
+    organization: Default
+    client: Client ID goes here. Remember to vault it.
+    secret: Client Secret goes here. Remember to vault it.
+    tenant: Tenant ID goes here. This is not considered secret but you can vault it if you want.
+
+
+...

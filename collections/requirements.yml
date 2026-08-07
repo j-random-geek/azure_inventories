@@ -1,0 +1,9 @@
+---
+collections:
+  - name: ansible.controller
+    version: ">=4.8.0,<4.9.0"  # For AAP 2.7
+    # version: ">=4.7.0,<4.8.0"  # For AAP 2.6
+    # version: ">=4.6.0,<4.7.0"  # For AAP 2.5
+
+
+...

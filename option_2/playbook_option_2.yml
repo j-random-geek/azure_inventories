@@ -1,0 +1,21 @@
+- name: Create Azure inventory and sources
+  hosts: localhost
+  become: false
+  gather_facts: false
+  tasks:
+    - name: Include the relevant variables
+      ansible.builtin.include_vars:
+        dir: vars
+        extensions:
+          - yml
+        ignore_unknown_extensions: true
+
+    - name: Create inventories, credentials, and sources
+      when:
+        - ((azure_inventories | default([])) | count) > 0
+      vars:
+        build_inv_inventories: "{{ azure_inventories }}"  # So that ansible-lint doesn't complain about variable naming
+      ansible.builtin.include_role:
+        name: build_inv
+
+...
