@@ -3,6 +3,7 @@
   ansible.controller.inventory:
     name: "{{ __this_inventory.name }}"
     organization: "{{ __this_inventory.organization }}"
+    instance_groups: "{{ __this_inventory.instance_groups }}"
     state: "{{ __this_inventory.state | default('present') }}"
 
 - name: Create inventory sources
