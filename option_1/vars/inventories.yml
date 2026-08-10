@@ -10,7 +10,7 @@
 azure_inventories:
   - name: Europe Azure Inventory, single Credential
     credential: Europe Azure Inventory Credential
-    organization: Default
+    organization: Demo
     regions:
       - italynorth
       - uksouth
@@ -25,7 +25,7 @@ azure_inventories:
         name: Application 2 Europe Production
   - name: APAC Azure Inventory, single Credential
     credential: APAC Azure Inventory Credential
-    organization: Default
+    organization: Demo
     regions:
       - australiaeast
       - australiasoutheast
@@ -45,12 +45,12 @@ azure_inventories:
 
 azure_credentials:
   - name: APAC Azure Inventory Credential
-    organization: Default
+    organization: Demo
     client: Client ID goes here. Remember to vault it.
     secret: Client Secret goes here. Remember to vault it.
     tenant: Tenant ID goes here. This is not considered secret but you can vault it if you want.
   - name: Europe Azure Inventory Credential
-    organization: Default
+    organization: Demo
     client: Client ID goes here. Remember to vault it.
     secret: Client Secret goes here. Remember to vault it.
     tenant: Tenant ID goes here. This is not considered secret but you can vault it if you want.

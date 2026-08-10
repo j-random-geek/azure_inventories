@@ -9,7 +9,7 @@
 
 azure_inventories:
   - name: Europe Azure Inventory
-    organization: Default
+    organization: Demo
     instance_groups:
       - Europe
     regions:
@@ -28,7 +28,7 @@ azure_inventories:
       secret: Client Secret goes here. Remember to vault it.
       tenant: Tenant ID goes here. This is not considered secret but you can vault it if you want.
   - name: APAC Azure Inventory
-    organization: Default
+    organization: Demo
     instance_groups:
       - APAC
     regions:
